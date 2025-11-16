@@ -1,4 +1,5 @@
 <?php
+    session_start();
     include './includes/connect.php';
 
     $search = isset($_GET['search']) ? $_GET['search'] : '';
@@ -26,6 +27,15 @@
     <title>Book List</title>
 </head>
 <body>
+    <div style="text-align: right; margin-bottom: 20px; width: 90%;">
+        <?php if(isset($_SESSION['user_id'])): ?>
+            <span>Welcome, <?= htmlspecialchars($_SESSION['username']) ?> | </span>
+            <a href="logout.php">Logout</a>
+        <?php else: ?>
+            <a href="login.php">Login</a> | 
+            <a href="register.php">Register</a>
+        <?php endif; ?>
+    </div>
     <form method="GET">
         <h2>Search Book</h2>
         <input type="text" name="search" placeholder="Enter ISBN" value="<?= htmlspecialchars($search)?>">
